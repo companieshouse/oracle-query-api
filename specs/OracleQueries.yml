@@ -11,6 +11,8 @@ tags:
     description: company efiling status determines whether the company has efiled within a predefined period (e.g 1 calendar month)
   - name: company-action-code
     description: current action code set against the company
+  - name: company-dissolution-active
+    description: whether a voluntary dissolution is already active for the company
   - name: scottish-bankrupt-officer-search
     description: search for a Scottish bankrupt officer
   - name: scottish-bankrupt-officer-details
@@ -108,6 +110,25 @@ paths:
           description: Unauthorised
         '404':
           description: Not found
+  /company/{company_number}/dissolution-active:
+    parameters:
+      - $ref: '#/components/parameters/companyNumber'
+    get:
+      tags:
+        - company-dissolution-active
+      operationId: isDissolutionActive
+      summary: Flag to say whether a voluntary dissolution is already active for the company
+      description: >-
+        True when the company has an open compliance case with a voluntary dissolution filed against it
+      responses:
+        '200':
+          description: Json object containing a boolean flag
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dissolutionActive'
+        '400':
+          description: Invalid company number
   /officer-search/scottish-bankrupt-officers:
     post:
       tags:
@@ -1191,6 +1212,15 @@ components:
         paid:
           type: boolean
           description: flag to say whether transaction has been paid
+    dissolutionActive:
+      type: object
+      required:
+        - is_dissolution_active
+      properties:
+        is_dissolution_active:
+          type: boolean
+          description: flag to say whether a voluntary dissolution is already active for the company
+          example: true
     companyProfile:
       type: object
       required:
