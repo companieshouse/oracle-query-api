@@ -1,9 +1,10 @@
 package uk.gov.ch.config;
 
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 public class JacksonConfig {
@@ -11,6 +12,8 @@ public class JacksonConfig {
     @Bean
     @Primary
     public JsonMapper jsonMapper() {
-        return JsonMapper.builder().build();
+        return JsonMapper.builder()
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .build();
     }
 }

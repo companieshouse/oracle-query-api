@@ -1,14 +1,11 @@
 package uk.gov.ch.service.officer.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.OracleQueryApplication;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.NoOfficersExistingException;
 import uk.gov.ch.exception.OfficersMappingException;
 import uk.gov.ch.model.officer.OfficerDataModel;
@@ -19,19 +16,23 @@ import uk.gov.companieshouse.api.model.officers.OfficersApi;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @Service
 public class OfficerServiceImpl implements OfficerService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(
-            OracleQueryApplication.APPLICATION_NAME_SPACE);
+            Constants.APPLICATION_NAME_SPACE);
     private static final String COMPANY_NOT_FOUND = "Company Not Found";
     private static final String NO_OFFICER_STRING = "], \"CreatedTime\":";
 
-    OfficersRepository officersRepository;
+    private final OfficersRepository officersRepository;
 
-    private JsonMapper jsonMapper;
+    private final JsonMapper jsonMapper;
 
-    private OfficersApiTransformer transformer;
+    private final OfficersApiTransformer transformer;
 
     public OfficerServiceImpl(OfficersRepository officersRepository, JsonMapper jsonMapper, OfficersApiTransformer transformer) {
         this.officersRepository = officersRepository;
@@ -56,13 +57,11 @@ public class OfficerServiceImpl implements OfficerService {
         try {
             JsonNode officersJson = jsonMapper.readValue(result, JsonNode.class);
             JsonNode officersNode = officersJson.get("officers");
-            List<OfficerDataModel> officerDataModels = jsonMapper.convertValue(officersNode,
-                    new TypeReference<List<OfficerDataModel>>() {
-                    });
+            List<OfficerDataModel> officerDataModels = jsonMapper.convertValue(officersNode, new TypeReference<>() {});
             return transformer.convert(officerDataModels);
 
-        } catch (JsonProcessingException e) {
-            throw new OfficersMappingException("JsonProcessingException encountered when mapping");
+        } catch (JacksonException e) {
+            throw new OfficersMappingException("JacksonException encountered when mapping");
         }
     }
 
