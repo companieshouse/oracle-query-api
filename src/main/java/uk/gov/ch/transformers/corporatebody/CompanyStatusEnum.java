@@ -65,15 +65,14 @@ public enum CompanyStatusEnum {
     }
 
     private static class CompanyStatusConstants {
-
-        public static final String ACTIVE = "active";
-        public static final String ADMINISTRATION = "administration";
-        public static final String CONVERTED_CLOSED = "converted-closed";
-        public static final String DISSOLVED = "dissolved";
-        public static final String INSOLVENCY_PROCEEDINGS = "insolvency-proceedings";
-        public static final String LIQUIDATION = "liquidation";
-        public static final String RECEIVERSHIP = "receivership";
-        public static final String VOLUNTARY_ARRANGEMENT = "voluntary-arrangement";
+        static final String ACTIVE = "active";
+        static final String ADMINISTRATION = "administration";
+        static final String CONVERTED_CLOSED = "converted-closed";
+        static final String DISSOLVED = "dissolved";
+        static final String INSOLVENCY_PROCEEDINGS = "insolvency-proceedings";
+        static final String LIQUIDATION = "liquidation";
+        static final String RECEIVERSHIP = "receivership";
+        static final String VOLUNTARY_ARRANGEMENT = "voluntary-arrangement";
     }
 
 }

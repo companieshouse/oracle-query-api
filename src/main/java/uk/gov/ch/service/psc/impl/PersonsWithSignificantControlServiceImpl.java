@@ -1,6 +1,5 @@
 package uk.gov.ch.service.psc.impl;
 
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -8,11 +7,13 @@ import uk.gov.ch.model.psc.PersonWithSignificantControl;
 import uk.gov.ch.repository.psc.PersonsWithSignificantControlRepository;
 import uk.gov.ch.service.psc.PersonsWithSignificantControlService;
 
+import java.util.List;
+
 @Service
 public class PersonsWithSignificantControlServiceImpl implements
         PersonsWithSignificantControlService {
 
-    private PersonsWithSignificantControlRepository personsWithSignificantControlRepository;
+    private final PersonsWithSignificantControlRepository personsWithSignificantControlRepository;
 
     public PersonsWithSignificantControlServiceImpl(PersonsWithSignificantControlRepository personsWithSignificantControlRepository) {
         this.personsWithSignificantControlRepository = personsWithSignificantControlRepository;

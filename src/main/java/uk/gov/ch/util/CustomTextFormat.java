@@ -1,6 +1,9 @@
 package uk.gov.ch.util;
 
+import com.google.common.base.Splitter;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.Locale;
 
 public class CustomTextFormat {
 
@@ -20,7 +23,7 @@ public class CustomTextFormat {
         }
 
         StringBuilder stringBuilder = new StringBuilder();
-        for (String sub : text.toLowerCase().split("\\. ")) {
+        for (String sub : Splitter.on(". ").split(text.toLowerCase(Locale.getDefault()))) {
             stringBuilder.append(". ").append(StringUtils.capitalize(sub));
         }
         return stringBuilder.delete(0, 1).toString().trim();

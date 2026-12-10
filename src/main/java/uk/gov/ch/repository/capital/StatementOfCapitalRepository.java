@@ -1,16 +1,17 @@
 package uk.gov.ch.repository.capital;
 
-import java.util.List;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementSetter;
 import org.springframework.stereotype.Repository;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.StatementOfCapitalNotFoundException;
 import uk.gov.ch.model.capital.StatementOfCapital;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @Repository
 public class StatementOfCapitalRepository {
@@ -30,7 +31,7 @@ public class StatementOfCapitalRepository {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
     public StatementOfCapitalRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;

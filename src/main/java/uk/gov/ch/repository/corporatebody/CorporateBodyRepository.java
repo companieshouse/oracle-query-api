@@ -20,7 +20,7 @@ public class CorporateBodyRepository {
 
     private static final String GET_COMPANY_PROFILE_SQL = "SELECT PKG_CHS_GET_DATA.F_GET_COMPANY_DATA(?) from dual";
 
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
     public CorporateBodyRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;

@@ -1,15 +1,16 @@
 package uk.gov.ch.service.officer.active.impl;
 
-import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.InvalidActiveOfficersCountFoundException;
 import uk.gov.ch.model.officer.active.ActiveOfficerDetails;
 import uk.gov.ch.repository.officers.ActiveOfficersDetailsRepository;
 import uk.gov.ch.service.officer.active.ActiveOfficerDetailsService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @Service
 public class ActiveOfficerDetailsServiceImpl implements ActiveOfficerDetailsService {
@@ -19,7 +20,7 @@ public class ActiveOfficerDetailsServiceImpl implements ActiveOfficerDetailsServ
 
     private static final String NO_OFFICERS_FOUND_MESSAGE = "No active officers were found.";
 
-    private ActiveOfficersDetailsRepository activeOfficersDetailsRepository;
+    private final ActiveOfficersDetailsRepository activeOfficersDetailsRepository;
 
     public ActiveOfficerDetailsServiceImpl(ActiveOfficersDetailsRepository activeOfficersDetailsRepository) {
         this.activeOfficersDetailsRepository = activeOfficersDetailsRepository;

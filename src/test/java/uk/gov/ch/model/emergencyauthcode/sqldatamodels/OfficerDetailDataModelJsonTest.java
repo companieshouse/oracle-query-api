@@ -5,9 +5,11 @@ import tools.jackson.databind.JsonNode;
 import uk.gov.ch.model.AbstractJsonTest;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@SuppressWarnings({"TimeInStaticInitializer"})
 class OfficerDetailDataModelJsonTest extends AbstractJsonTest {
 
 
@@ -15,7 +17,7 @@ class OfficerDetailDataModelJsonTest extends AbstractJsonTest {
     private static final String FORENAME1 = "forename1";
     private static final String FORENAME2 = "forename2";
     private static final String SURNAME = "surname";
-    private static final LocalDate DATE_OF_BIRTH = LocalDate.now();
+    private static final LocalDate DATE_OF_BIRTH = LocalDate.now(ZoneId.systemDefault());
     private static final String OFFICER_NATIONALITY = "nationality";
     private static final String USUAL_RESIDENTIAL_COUNTRY = "country";
 

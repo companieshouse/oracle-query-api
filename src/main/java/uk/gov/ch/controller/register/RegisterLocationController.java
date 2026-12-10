@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.register.RegisterLocation;
 import uk.gov.ch.service.register.RegisterLocationService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
@@ -23,7 +23,7 @@ public class RegisterLocationController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private RegisterLocationService registerLocationService;
+    private final RegisterLocationService registerLocationService;
 
     public RegisterLocationController(RegisterLocationService registerLocationService) {
         this.registerLocationService = registerLocationService;

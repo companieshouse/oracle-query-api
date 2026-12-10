@@ -16,7 +16,7 @@ import uk.gov.ch.service.officer.bankrupt.impl.ScottishBankruptOfficerServiceImp
 @Controller
 public class ScottishBankruptOfficerController {
 
-    private ScottishBankruptOfficerServiceImpl scottishBankruptOfficerServiceImpl;
+    private final ScottishBankruptOfficerServiceImpl scottishBankruptOfficerServiceImpl;
 
     public ScottishBankruptOfficerController(ScottishBankruptOfficerServiceImpl scottishBankruptOfficerServiceImpl) {
         this.scottishBankruptOfficerServiceImpl = scottishBankruptOfficerServiceImpl;

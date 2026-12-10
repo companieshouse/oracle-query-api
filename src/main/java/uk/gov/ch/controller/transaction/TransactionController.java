@@ -1,19 +1,20 @@
 package uk.gov.ch.controller.transaction;
 
 import jakarta.validation.constraints.Pattern;
-import java.util.HashMap;
-import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.TransactionMappingException;
 import uk.gov.ch.service.transaction.TransactionService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.api.model.filinghistory.FilingHistoryApi;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 public class TransactionController {
@@ -21,7 +22,7 @@ public class TransactionController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private TransactionService transactionService;
+    private final TransactionService transactionService;
 
     public TransactionController(TransactionService transactionService) {
         this.transactionService = transactionService;

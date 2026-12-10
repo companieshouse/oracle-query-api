@@ -47,21 +47,24 @@ class OverseasEntityManagingOfficersControllerTest {
     @Test
     @DisplayName("Get managing officers - overseas entity with no managing officers")
     void testGetManagingOfficerMethodReturnsCountError() throws ManagingOfficerCountNotFoundException {
-        when(overseasEntityManagingOfficersService.getOverseasEntityManagingOfficers(INVALID_COMPANY_NUMBER)).thenThrow(new ManagingOfficerCountNotFoundException("No managing officers were found."));
-        ResponseEntity responseEntity = overseasEntityManagingOfficersController.getOverseasEntityManagingOfficers(INVALID_COMPANY_NUMBER);
+        when(overseasEntityManagingOfficersService.getOverseasEntityManagingOfficers(INVALID_COMPANY_NUMBER))
+                .thenThrow(new ManagingOfficerCountNotFoundException("No managing officers were found."));
+        ResponseEntity<List<OverseasEntityManagingOfficerData>> responseEntity =
+                overseasEntityManagingOfficersController.getOverseasEntityManagingOfficers(INVALID_COMPANY_NUMBER);
         assertEquals(HttpStatus.NOT_FOUND, responseEntity.getStatusCode());
     }
 
     @Test
     @DisplayName("Get managing officers - managing officers returned for overseas entity")
     void testGetManagingOfficerMethodReturnsExpectedData() throws ManagingOfficerCountNotFoundException {
-        List<OverseasEntityManagingOfficerData> managingOfficers = new ArrayList();
+        List<OverseasEntityManagingOfficerData> managingOfficers = new ArrayList<>();
 
         managingOfficers.add(new OverseasEntityManagingOfficerData());
         managingOfficers.add(new OverseasEntityManagingOfficerData());
         when(overseasEntityManagingOfficersService.getOverseasEntityManagingOfficers(COMPANY_NUMBER))
                 .thenReturn(managingOfficers);
-        ResponseEntity responseEntity = overseasEntityManagingOfficersController.getOverseasEntityManagingOfficers(COMPANY_NUMBER);
+        ResponseEntity<List<OverseasEntityManagingOfficerData>> responseEntity =
+                overseasEntityManagingOfficersController.getOverseasEntityManagingOfficers(COMPANY_NUMBER);
 
         assertEquals(HttpStatus.OK, responseEntity.getStatusCode());
         assertEquals(managingOfficers, responseEntity.getBody());

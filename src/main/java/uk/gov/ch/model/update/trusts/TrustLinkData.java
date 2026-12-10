@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+
 import java.util.Objects;
 
 @Entity
@@ -44,10 +45,9 @@ public class TrustLinkData {
         if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (!(o instanceof TrustLinkData that)) {
             return false;
         }
-        TrustLinkData that = (TrustLinkData) o;
         return Objects.equals(trustId, that.trustId) && Objects.equals(
                 corporateBodyAppointmentId, that.corporateBodyAppointmentId);
     }

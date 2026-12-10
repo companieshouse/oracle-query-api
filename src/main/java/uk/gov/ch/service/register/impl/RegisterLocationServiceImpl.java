@@ -1,6 +1,5 @@
 package uk.gov.ch.service.register.impl;
 
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -8,10 +7,12 @@ import uk.gov.ch.model.register.RegisterLocation;
 import uk.gov.ch.repository.register.RegisterLocationRepository;
 import uk.gov.ch.service.register.RegisterLocationService;
 
+import java.util.List;
+
 @Service
 public class RegisterLocationServiceImpl implements RegisterLocationService {
 
-    private RegisterLocationRepository registerLocationRepository;
+    private final RegisterLocationRepository registerLocationRepository;
 
     public RegisterLocationServiceImpl(RegisterLocationRepository registerLocationRepository) {
         this.registerLocationRepository = registerLocationRepository;

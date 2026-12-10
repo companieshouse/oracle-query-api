@@ -14,10 +14,11 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
+@SuppressWarnings("BooleanLiteral")
 @ExtendWith(MockitoExtension.class)
 class ConfirmationStatementPaymentCheckServiceImplTest {
 
-    private static final Long PAID_BY_TRANSACTION_ID = 01234L;
+    private static final Long PAID_BY_TRANSACTION_ID = 1234L;
     private static final String COMPANY_NUMBER = "01234567";
     private static final String MADE_UP_TO_DATE = "2022-01-01";
 
@@ -38,8 +39,6 @@ class ConfirmationStatementPaymentCheckServiceImplTest {
 
     @Test
     void testIsNotConfirmationStatementPaidForEmptyResult() {
-        ConfirmationStatementPayment confirmationStatementPayment = new ConfirmationStatementPayment();
-        confirmationStatementPayment.setPaidByTransactionId(PAID_BY_TRANSACTION_ID);
         when(confirmationStatementPaymentCheckRepository.findPaymentsForPeriod(COMPANY_NUMBER, MADE_UP_TO_DATE)).thenReturn(Optional.empty());
         ConfirmationStatementPaymentJson confirmationStatementPaymentJson = confirmationStatementPaymentCheckServiceImpl.isConfirmationStatementPaid(COMPANY_NUMBER, MADE_UP_TO_DATE);
         assertEquals(Boolean.FALSE, confirmationStatementPaymentJson.isPaid());

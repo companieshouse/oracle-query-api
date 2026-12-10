@@ -50,7 +50,7 @@ class ShareholderControllerTest {
     }
 
     @Test
-    @DisplayName(("Get shareholders - company with shareholders"))
+    @DisplayName("Get shareholders - company with shareholders")
     void testGetShareholdersFromCorporateBodyWithShareholders() {
         List<Shareholder> shareholders = new ArrayList<Shareholder>();
         shareholders.add(new Shareholder());
@@ -65,7 +65,7 @@ class ShareholderControllerTest {
     }
 
     @Test
-    @DisplayName(("Get shareholders - company with no shareholders"))
+    @DisplayName("Get shareholders - company with no shareholders")
     void testGetShareholdersFromCorporateBodyWithNoShareholders() {
         List<Shareholder> shareholders = new ArrayList<Shareholder>();
 
@@ -79,7 +79,7 @@ class ShareholderControllerTest {
     }
 
     @Test
-    @DisplayName(("Get shareholders count - company with no shareholders"))
+    @DisplayName("Get shareholders count - company with no shareholders")
     void testGetShareholdersCountFromCorporateBodyWithNoShareholders() {
 
         when(service.getShareholderCount(COMPANY_NUMBER)).thenReturn(0);
@@ -90,7 +90,7 @@ class ShareholderControllerTest {
     }
 
     @Test
-    @DisplayName(("Get shareholders count - company with shareholders"))
+    @DisplayName("Get shareholders count - company with shareholders")
     void testGetShareholdersCountFromCorporateBodyWithShareholders() {
 
         when(service.getShareholderCount(COMPANY_NUMBER)).thenReturn(2);

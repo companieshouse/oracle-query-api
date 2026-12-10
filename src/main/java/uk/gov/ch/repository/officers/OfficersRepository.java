@@ -8,7 +8,7 @@ public class OfficersRepository {
 
     private static final String GET_OFFICERS_SQL = "SELECT PKG_CHS_GET_DATA.F_GET_OFFICER_DATA(?) from dual";
 
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
     public OfficersRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;

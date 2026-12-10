@@ -13,7 +13,7 @@ import uk.gov.ch.service.payment.ConfirmationStatementPaymentCheckService;
 @RestController
 public class ConfirmationStatementPaymentCheckController {
 
-    private ConfirmationStatementPaymentCheckService confirmationStatementPaymentCheckService;
+    private final ConfirmationStatementPaymentCheckService confirmationStatementPaymentCheckService;
 
     public ConfirmationStatementPaymentCheckController(ConfirmationStatementPaymentCheckService confirmationStatementPaymentCheckService) {
         this.confirmationStatementPaymentCheckService = confirmationStatementPaymentCheckService;

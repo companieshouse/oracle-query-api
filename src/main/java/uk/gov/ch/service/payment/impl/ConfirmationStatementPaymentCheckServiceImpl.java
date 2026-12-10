@@ -1,14 +1,15 @@
 package uk.gov.ch.service.payment.impl;
 
-import java.util.Optional;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.payment.ConfirmationStatementPayment;
 import uk.gov.ch.model.payment.ConfirmationStatementPaymentJson;
 import uk.gov.ch.repository.payment.ConfirmationStatementPaymentCheckRepository;
 import uk.gov.ch.service.payment.ConfirmationStatementPaymentCheckService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.Optional;
 
 @Service
 public class ConfirmationStatementPaymentCheckServiceImpl implements
@@ -17,7 +18,7 @@ public class ConfirmationStatementPaymentCheckServiceImpl implements
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private ConfirmationStatementPaymentCheckRepository confirmationStatementPaymentCheckRepository;
+    private final ConfirmationStatementPaymentCheckRepository confirmationStatementPaymentCheckRepository;
 
     public ConfirmationStatementPaymentCheckServiceImpl(ConfirmationStatementPaymentCheckRepository confirmationStatementPaymentCheckRepository) {
         this.confirmationStatementPaymentCheckRepository = confirmationStatementPaymentCheckRepository;

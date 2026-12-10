@@ -1,11 +1,11 @@
 package uk.gov.ch.service.update.impl;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.ch.exception.ManagingOfficerCountNotFoundException;
@@ -22,7 +22,6 @@ import static org.mockito.Mockito.when;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ManagingOfficerServiceImplTest {
 
-    @InjectMocks
     private OverseasEntityManagingOfficersServiceImpl managingOfficerDataService;
 
     @Mock
@@ -54,6 +53,11 @@ class ManagingOfficerServiceImplTest {
     private static final String PRINCIPAL_POSTAL_CODE = "principal_postal_code";
     private static final String PRINCIPAL_PO_BOX = "principal_po_box";
     private static final String PRINCIPAL_CARE_OF = "principal_care_of";
+
+    @BeforeEach
+    void setUp() {
+        managingOfficerDataService = new OverseasEntityManagingOfficersServiceImpl(managingOfficerDataRepository);
+    }
 
     @Test
     @DisplayName("Get managing officers - managing officers returned")

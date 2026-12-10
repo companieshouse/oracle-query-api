@@ -1,22 +1,24 @@
 package uk.gov.ch.service.update.trusts.impl;
 
-import java.util.List;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.TrustDataCountNotFoundException;
 import uk.gov.ch.model.update.trusts.IndividualTrusteeData;
 import uk.gov.ch.repository.update.trusts.IndividualTrusteesRepository;
 import uk.gov.ch.service.update.trusts.IndividualTrusteesService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 import uk.gov.companieshouse.logging.util.DataMap;
+
+import java.util.List;
 
 @Service
 public class IndividualTrusteesServiceImpl implements IndividualTrusteesService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
-    private IndividualTrusteesRepository individualTrusteesRepository;
+
+    private final IndividualTrusteesRepository individualTrusteesRepository;
 
     public IndividualTrusteesServiceImpl(IndividualTrusteesRepository individualTrusteesRepository) {
         this.individualTrusteesRepository = individualTrusteesRepository;

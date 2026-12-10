@@ -1,15 +1,16 @@
 package uk.gov.ch.service.update.impl;
 
-import java.util.List;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.BeneficialOwnerCountNotFoundException;
 import uk.gov.ch.model.update.OverseasEntityBeneficialOwner;
 import uk.gov.ch.repository.update.OverseasEntityBeneficialOwnerRepository;
 import uk.gov.ch.service.update.OverseasEntityBeneficialOwnerService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 import uk.gov.companieshouse.logging.util.DataMap;
+
+import java.util.List;
 
 @Service
 public class OverseasEntityBeneficialOwnerServiceImpl implements
@@ -18,7 +19,7 @@ public class OverseasEntityBeneficialOwnerServiceImpl implements
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private OverseasEntityBeneficialOwnerRepository beneficialOwnerDataRepository;
+    private final OverseasEntityBeneficialOwnerRepository beneficialOwnerDataRepository;
 
     public OverseasEntityBeneficialOwnerServiceImpl(OverseasEntityBeneficialOwnerRepository beneficialOwnerDataRepository) {
         this.beneficialOwnerDataRepository = beneficialOwnerDataRepository;

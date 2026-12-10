@@ -1,11 +1,11 @@
 package uk.gov.ch.service.update.impl.trusts;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.ch.exception.TrustDataCountNotFoundException;
@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CorporateTrusteesServiceImplTest {
 
-    @InjectMocks
     private CorporateTrusteesServiceImpl corporateTrusteesService;
 
     @Mock
@@ -70,6 +69,11 @@ class CorporateTrusteesServiceImplTest {
 
         assertEquals(TRUSTEE_1, result.get(0));
         assertEquals(TRUSTEE_2, result.get(1));
+    }
+
+    @BeforeEach
+    void setUp() {
+        corporateTrusteesService = new CorporateTrusteesServiceImpl(corporateTrusteesRepository);
     }
 
     @Test

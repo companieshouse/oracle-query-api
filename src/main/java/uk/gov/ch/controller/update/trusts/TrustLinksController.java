@@ -1,19 +1,20 @@
 package uk.gov.ch.controller.update.trusts;
 
 import jakarta.validation.constraints.Pattern;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.TrustDataCountNotFoundException;
 import uk.gov.ch.model.update.trusts.TrustLinkData;
 import uk.gov.ch.service.update.trusts.TrustLinksService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 import uk.gov.companieshouse.logging.util.DataMap;
+
+import java.util.List;
 
 @RestController
 public class TrustLinksController {
@@ -21,7 +22,7 @@ public class TrustLinksController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private TrustLinksService trustLinksService;
+    private final TrustLinksService trustLinksService;
 
     public TrustLinksController(TrustLinksService trustLinksService) {
         this.trustLinksService = trustLinksService;
