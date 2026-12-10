@@ -2,7 +2,7 @@ package uk.gov.ch.repository.dissolution;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import uk.gov.ch.OracleQueryApplication;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
@@ -10,7 +10,7 @@ import uk.gov.companieshouse.logging.LoggerFactory;
 public class DissolutionRepository {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(
-            OracleQueryApplication.APPLICATION_NAME_SPACE);
+            Constants.APPLICATION_NAME_SPACE);
 
     private static final String COUNT_ACTIVE_VOLUNTARY_DISSOLUTIONS_SQL =
             "SELECT COUNT(*) FROM compliance_case cc "
