@@ -1,8 +1,6 @@
 package uk.gov.ch.controller.shareholder;
 
 import jakarta.validation.constraints.Pattern;
-import java.util.List;
-
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -11,12 +9,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.shareholder.Shareholder;
 import uk.gov.ch.service.shareholder.ShareholderService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @RestController
 public class ShareholderController {
@@ -24,7 +23,7 @@ public class ShareholderController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private ShareholderService shareholderService;
+    private final ShareholderService shareholderService;
 
     public ShareholderController(ShareholderService shareholderService) {
         this.shareholderService = shareholderService;

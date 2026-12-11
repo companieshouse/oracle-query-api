@@ -1,12 +1,12 @@
 package uk.gov.ch.service.update.impl;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.ch.exception.CorporateBodyDetailsEmailAddressNotFoundException;
@@ -24,13 +24,17 @@ import static org.mockito.Mockito.when;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class OverseasEntityDataServiceImplTest {
 
-    @InjectMocks
     private OverseasOverseasEntityDataServiceImpl entityDataService;
 
     @Mock
     private CorporateBodyDetailsRepository corporateBodyDetailsRepository;
 
     private static final String COMPANY_NUMBER = "OE12345678";
+
+    @BeforeEach
+    void setUp() {
+        entityDataService = new OverseasOverseasEntityDataServiceImpl(corporateBodyDetailsRepository);
+    }
 
     @Test
     @DisplayName("Get entity email address - email was found")

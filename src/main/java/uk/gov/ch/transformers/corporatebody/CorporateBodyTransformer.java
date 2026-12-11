@@ -1,10 +1,5 @@
 package uk.gov.ch.transformers.corporatebody;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import org.springframework.stereotype.Component;
 import uk.gov.ch.model.corporatebody.sqldatamodels.CompanyProfileModel;
 import uk.gov.ch.model.corporatebody.sqldatamodels.ConfirmationStatementDates;
@@ -21,6 +16,13 @@ import uk.gov.companieshouse.api.model.company.account.CompanyAccountApi;
 import uk.gov.companieshouse.api.model.company.account.LastAccountsApi;
 import uk.gov.companieshouse.api.model.company.account.NextAccountsApi;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+
 @Component
 public class CorporateBodyTransformer {
 
@@ -34,7 +36,7 @@ public class CorporateBodyTransformer {
         companyProfileApi.setCompanyNumber(model.getCompanyNumber());
         companyProfileApi.setCompanyStatus(
                 CompanyStatusEnum.fromString(model.getStatus()).getDescription());
-        if (COMPANY_STATUS_DETAIL.contains(model.getStatus().toUpperCase())) {
+        if (COMPANY_STATUS_DETAIL.contains(model.getStatus().toUpperCase(Locale.getDefault()))) {
             companyProfileApi.setCompanyStatusDetail(
                     CompanyStatusDetailEnum.fromString(model.getStatus()).getDescription());
         }

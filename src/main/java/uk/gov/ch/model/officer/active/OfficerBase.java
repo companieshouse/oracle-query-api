@@ -5,14 +5,17 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.Transient;
+import uk.gov.companieshouse.api.model.common.Address;
+
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.text.ParseException;
-import uk.gov.companieshouse.api.model.common.Address;
 
+@SuppressWarnings({"DuplicatedCode", "unused"})
 @MappedSuperclass
 public class OfficerBase {
+    @SuppressWarnings("FieldCanBeLocal")
     @Id
     @Column(name = "officer_detail_id")
     private Long officerDetailId;

@@ -6,8 +6,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Transient;
-import java.util.Objects;
 import uk.gov.companieshouse.api.model.common.Address;
+
+import java.util.Objects;
 
 @Entity
 @JsonPropertyOrder({
@@ -166,11 +167,10 @@ public class IndividualTrusteeData extends TrusteeDataBase {
         if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (!(o instanceof IndividualTrusteeData that)) {
             return false;
         }
-        IndividualTrusteeData that = (IndividualTrusteeData) o;
-	return Objects.equals(trusteeId, that.trusteeId)
+        return Objects.equals(trusteeId, that.trusteeId)
 		&& Objects.equals(trusteeForename1,that.trusteeForename1)
 		&& Objects.equals(trusteeForename2,that.trusteeForename2)
 		&& Objects.equals(trusteeSurname,that.trusteeSurname)

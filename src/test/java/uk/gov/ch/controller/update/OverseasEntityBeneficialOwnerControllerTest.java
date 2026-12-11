@@ -48,7 +48,7 @@ class OverseasEntityBeneficialOwnerControllerTest {
         when(overseasEntityBeneficialOwnerService.getBeneficialOwners(COMPANY_NUMBER))
                 .thenThrow(new BeneficialOwnerCountNotFoundException("No beneficial owners were found."));
 
-        ResponseEntity responseEntity = overseasEntityBeneficialOwnerController
+        ResponseEntity<List<OverseasEntityBeneficialOwner>> responseEntity = overseasEntityBeneficialOwnerController
                 .getOverseasEntityBeneficialOwners(COMPANY_NUMBER);
 
         assertEquals(HttpStatus.NOT_FOUND, responseEntity.getStatusCode());
@@ -57,13 +57,13 @@ class OverseasEntityBeneficialOwnerControllerTest {
     @Test
     @DisplayName("Get beneficial owners - beneficial owners returned for overseas entity")
     void testGetOverseasEntityBeneficialOwnersMethodReturnsExpectedData() throws BeneficialOwnerCountNotFoundException {
-        List<OverseasEntityBeneficialOwner> beneficialOwners = new ArrayList();
+        List<OverseasEntityBeneficialOwner> beneficialOwners = new ArrayList<>();
         beneficialOwners.add(new OverseasEntityBeneficialOwner());
         beneficialOwners.add(new OverseasEntityBeneficialOwner());
 
         when(overseasEntityBeneficialOwnerService.getBeneficialOwners(COMPANY_NUMBER)).thenReturn(beneficialOwners);
 
-        ResponseEntity responseEntity = overseasEntityBeneficialOwnerController
+        ResponseEntity<List<OverseasEntityBeneficialOwner>> responseEntity = overseasEntityBeneficialOwnerController
                 .getOverseasEntityBeneficialOwners(COMPANY_NUMBER);
 
         assertEquals(HttpStatus.OK, responseEntity.getStatusCode());

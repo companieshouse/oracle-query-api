@@ -33,6 +33,7 @@ public class RegisterLocation {
     @JsonProperty("register_type_desc")
     private String registerTypeDesc;
 
+    @SuppressWarnings({"unused", "FieldCanBeLocal"})
     @Transient
     @JsonProperty("sail_address")
     private Address sailAddress;

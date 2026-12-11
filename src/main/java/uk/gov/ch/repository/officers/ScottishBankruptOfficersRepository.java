@@ -32,7 +32,6 @@ public interface ScottishBankruptOfficersRepository extends
      * @param fromDateOfBirth a DOB to search in a range from filter
      * @param toDateOfBirth   a DOB to search in a range to filter
      * @param alias           Alias filter
-     * @param dob             Date of birth filter
      * @param postcode        Postcode filter
      * @return page A {@link Page} containing the search results and the pagination data
      */

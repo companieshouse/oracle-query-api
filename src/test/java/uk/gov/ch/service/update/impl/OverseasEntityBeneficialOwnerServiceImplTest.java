@@ -1,11 +1,11 @@
 package uk.gov.ch.service.update.impl;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.ch.exception.BeneficialOwnerCountNotFoundException;
@@ -22,13 +22,18 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class OverseasEntityBeneficialOwnerServiceImplTest {
-    @InjectMocks
+
     private OverseasEntityBeneficialOwnerServiceImpl overseasEntityBeneficialOwnerService;
 
     @Mock
     private OverseasEntityBeneficialOwnerRepository overseasEntityBeneficialOwnerRepository;
 
     private static final String COMPANY_NUMBER = "OE123456";
+
+    @BeforeEach
+    void setUp() {
+        overseasEntityBeneficialOwnerService = new OverseasEntityBeneficialOwnerServiceImpl(overseasEntityBeneficialOwnerRepository);
+    }
 
     @Test
     @DisplayName("Get beneficial owners - expected data returned")
@@ -42,30 +47,31 @@ class OverseasEntityBeneficialOwnerServiceImplTest {
                 overseasEntityBeneficialOwnerService.getBeneficialOwners(COMPANY_NUMBER);
 
         assertEquals(2, result.size());
-        assertEquals("1", result.get(0).getId());
-        assertEquals("1990/01/01", result.get(0).getDateBecameRegistrable());
-        assertEquals("1985/01/01", result.get(0).getDateOfBirth());
-        assertEquals("N", result.get(0).getIsServiceAddressSameAsUsualAddress());
+        OverseasEntityBeneficialOwner resultFirst = result.getFirst();
+        assertEquals("1", resultFirst.getId());
+        assertEquals("1990/01/01", resultFirst.getDateBecameRegistrable());
+        assertEquals("1985/01/01", resultFirst.getDateOfBirth());
+        assertEquals("N", resultFirst.getIsServiceAddressSameAsUsualAddress());
 
-        assertEquals(testAddress.getAddressLine1(), result.get(0).getUsualResidentialAddress().getAddressLine1());
-        assertEquals(testAddress.getAddressLine2(), result.get(0).getUsualResidentialAddress().getAddressLine2());
-        assertEquals(testAddress.getCareOf(), result.get(0).getUsualResidentialAddress().getCareOf());
-        assertEquals(testAddress.getCountry(), result.get(0).getUsualResidentialAddress().getCountry());
-        assertEquals(testAddress.getLocality(), result.get(0).getUsualResidentialAddress().getLocality());
-        assertEquals(testAddress.getPoBox(), result.get(0).getUsualResidentialAddress().getPoBox());
-        assertEquals(testAddress.getPostalCode(), result.get(0).getUsualResidentialAddress().getPostalCode());
-        assertEquals(testAddress.getPremises(), result.get(0).getUsualResidentialAddress().getPremises());
-        assertEquals(testAddress.getRegion(), result.get(0).getUsualResidentialAddress().getRegion());
+        assertEquals(testAddress.getAddressLine1(), resultFirst.getUsualResidentialAddress().getAddressLine1());
+        assertEquals(testAddress.getAddressLine2(), resultFirst.getUsualResidentialAddress().getAddressLine2());
+        assertEquals(testAddress.getCareOf(), resultFirst.getUsualResidentialAddress().getCareOf());
+        assertEquals(testAddress.getCountry(), resultFirst.getUsualResidentialAddress().getCountry());
+        assertEquals(testAddress.getLocality(), resultFirst.getUsualResidentialAddress().getLocality());
+        assertEquals(testAddress.getPoBox(), resultFirst.getUsualResidentialAddress().getPoBox());
+        assertEquals(testAddress.getPostalCode(), resultFirst.getUsualResidentialAddress().getPostalCode());
+        assertEquals(testAddress.getPremises(), resultFirst.getUsualResidentialAddress().getPremises());
+        assertEquals(testAddress.getRegion(), resultFirst.getUsualResidentialAddress().getRegion());
 
-        assertEquals(testAddress.getAddressLine1(), result.get(0).getPrincipalAddress().getAddressLine1());
-        assertEquals(testAddress.getAddressLine2(), result.get(0).getPrincipalAddress().getAddressLine2());
-        assertEquals(testAddress.getCareOf(), result.get(0).getPrincipalAddress().getCareOf());
-        assertEquals(testAddress.getCountry(), result.get(0).getPrincipalAddress().getCountry());
-        assertEquals(testAddress.getLocality(), result.get(0).getPrincipalAddress().getLocality());
-        assertEquals(testAddress.getPoBox(), result.get(0).getPrincipalAddress().getPoBox());
-        assertEquals(testAddress.getPostalCode(), result.get(0).getPrincipalAddress().getPostalCode());
-        assertEquals(testAddress.getPremises(), result.get(0).getPrincipalAddress().getPremises());
-        assertEquals(testAddress.getRegion(), result.get(0).getPrincipalAddress().getRegion());
+        assertEquals(testAddress.getAddressLine1(), resultFirst.getPrincipalAddress().getAddressLine1());
+        assertEquals(testAddress.getAddressLine2(), resultFirst.getPrincipalAddress().getAddressLine2());
+        assertEquals(testAddress.getCareOf(), resultFirst.getPrincipalAddress().getCareOf());
+        assertEquals(testAddress.getCountry(), resultFirst.getPrincipalAddress().getCountry());
+        assertEquals(testAddress.getLocality(), resultFirst.getPrincipalAddress().getLocality());
+        assertEquals(testAddress.getPoBox(), resultFirst.getPrincipalAddress().getPoBox());
+        assertEquals(testAddress.getPostalCode(), resultFirst.getPrincipalAddress().getPostalCode());
+        assertEquals(testAddress.getPremises(), resultFirst.getPrincipalAddress().getPremises());
+        assertEquals(testAddress.getRegion(), resultFirst.getPrincipalAddress().getRegion());
     }
 
     @Test

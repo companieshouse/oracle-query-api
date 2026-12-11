@@ -1,10 +1,8 @@
 package uk.gov.ch.service.emergencyauthcode.impl;
 
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.emergencyauthcode.jsondatamodels.CorporateBodyAppointment;
 import uk.gov.ch.model.emergencyauthcode.jsondatamodels.CorporateBodyAppointments;
 import uk.gov.ch.model.emergencyauthcode.jsondatamodels.CorporateBodyEFilingStatus;
@@ -12,8 +10,11 @@ import uk.gov.ch.model.emergencyauthcode.sqldatamodels.CorporateBodyAppointmentD
 import uk.gov.ch.repository.officers.EmergencyAuthCodeEligibleOfficersRepository;
 import uk.gov.ch.service.emergencyauthcode.EmergencyOfficersService;
 import uk.gov.ch.transformers.emergencyauthcode.EmergencyOfficersTransformer;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @Service
 public class EmergencyOfficersServiceImpl implements EmergencyOfficersService {
@@ -21,15 +22,16 @@ public class EmergencyOfficersServiceImpl implements EmergencyOfficersService {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private EmergencyAuthCodeEligibleOfficersRepository emergencyAuthCodeEligibleOfficersRepository;
+    private final EmergencyAuthCodeEligibleOfficersRepository emergencyAuthCodeEligibleOfficersRepository;
 
-    private EmergencyOfficersTransformer emergencyOfficersTransformer;
+    private final EmergencyOfficersTransformer emergencyOfficersTransformer;
 
     public EmergencyOfficersServiceImpl(EmergencyAuthCodeEligibleOfficersRepository emergencyAuthCodeEligibleOfficersRepository, EmergencyOfficersTransformer emergencyOfficersTransformer) {
         this.emergencyAuthCodeEligibleOfficersRepository = emergencyAuthCodeEligibleOfficersRepository;
         this.emergencyOfficersTransformer = emergencyOfficersTransformer;
     }
 
+    @Override
     public CorporateBodyAppointments getEligibleOfficersEmergencyAuthCode(
             String incorporationNumber, Pageable pageable) {
 
@@ -51,6 +53,7 @@ public class EmergencyOfficersServiceImpl implements EmergencyOfficersService {
         return corporateBodyAppointments;
     }
 
+    @Override
     public CorporateBodyAppointment getEligibleOfficer(String incorporationNumber,
             String officerId) {
 
@@ -67,6 +70,7 @@ public class EmergencyOfficersServiceImpl implements EmergencyOfficersService {
         return emergencyOfficersTransformer.convert(eligibleOfficersDataModel);
     }
 
+    @Override
     public CorporateBodyEFilingStatus checkIfEFiledLastThirtyDays(String incorporationNumber) {
 
         LOGGER.info("Checking if the company has filed in the last thirty days: "

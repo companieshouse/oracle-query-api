@@ -5,9 +5,11 @@ import tools.jackson.databind.JsonNode;
 import uk.gov.ch.model.AbstractJsonTest;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@SuppressWarnings({"ExtractMethodRecommender", "TimeInStaticInitializer"})
 class ScottishBankruptOfficerSearchResultJsonTest extends AbstractJsonTest {
 
     private static final String EPHEMERAL_KEY = "key";
@@ -20,9 +22,9 @@ class ScottishBankruptOfficerSearchResultJsonTest extends AbstractJsonTest {
     private static final String TOWN = "address town";
     private static final String COUNTY = "address county";
     private static final String POSTCODE = "address postcode";
-    private static final LocalDate DATE_OF_BIRTH = LocalDate.now();
+    private static final LocalDate DATE_OF_BIRTH = LocalDate.now(ZoneId.systemDefault());
     private static final String CASE_TYPE = "case type";
-    private static final LocalDate DEBTOR_DISCHARGE_DATE = LocalDate.now();
+    private static final LocalDate DEBTOR_DISCHARGE_DATE = LocalDate.now(ZoneId.systemDefault());
 
 	@Test
 	void serializesToExpectedJsonStructure() {

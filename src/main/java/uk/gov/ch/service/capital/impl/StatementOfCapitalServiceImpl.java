@@ -1,15 +1,16 @@
 package uk.gov.ch.service.capital.impl;
 
-import java.util.List;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.ServiceException;
 import uk.gov.ch.exception.StatementOfCapitalNotFoundException;
 import uk.gov.ch.model.capital.StatementOfCapital;
 import uk.gov.ch.repository.capital.StatementOfCapitalRepository;
 import uk.gov.ch.service.capital.StatementOfCapitalService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @Service
 public class StatementOfCapitalServiceImpl implements StatementOfCapitalService {
@@ -18,7 +19,7 @@ public class StatementOfCapitalServiceImpl implements StatementOfCapitalService 
             Constants.APPLICATION_NAME_SPACE);
     private static final String NOT_FOUND_MESSAGE = "Statement of capital result was returned but empty";
 
-    private StatementOfCapitalRepository statementOfCapitalRepository;
+    private final StatementOfCapitalRepository statementOfCapitalRepository;
 
     public StatementOfCapitalServiceImpl(StatementOfCapitalRepository statementOfCapitalRepository) {
         this.statementOfCapitalRepository = statementOfCapitalRepository;

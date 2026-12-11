@@ -22,6 +22,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
+@SuppressWarnings("unchecked")
 @ExtendWith(MockitoExtension.class)
 class StatementOfCapitalRepositoryTest {
 
@@ -36,7 +37,7 @@ class StatementOfCapitalRepositoryTest {
     @Test
     @DisplayName("Get statement of capital")
     void getStatementOfCapitalTest() throws StatementOfCapitalNotFoundException {
-        List<StatementOfCapital> expectedList = new ArrayList<StatementOfCapital>();
+        List<StatementOfCapital> expectedList = new ArrayList<>();
         expectedList.add(new StatementOfCapital());
 
         when(jdbcTemplate.query(eq(StatementOfCapitalRepository.STATEMENT_OF_CAPITAL_SQL),
@@ -50,7 +51,7 @@ class StatementOfCapitalRepositoryTest {
     @Test
     @DisplayName("Get statement of capital no results")
     void getStatementOfCapitalTestWithNoResults() throws StatementOfCapitalNotFoundException {
-        List<StatementOfCapital> expectedList = new ArrayList<StatementOfCapital>();
+        List<StatementOfCapital> expectedList = new ArrayList<>();
 
         when(jdbcTemplate.query(eq(StatementOfCapitalRepository.STATEMENT_OF_CAPITAL_SQL),
                 any(PreparedStatementSetter.class), any(BeanPropertyRowMapper.class))).thenReturn(expectedList);

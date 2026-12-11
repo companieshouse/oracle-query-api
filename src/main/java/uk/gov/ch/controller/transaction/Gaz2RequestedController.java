@@ -6,9 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.transaction.jsondatamodels.Gaz2Transaction;
 import uk.gov.ch.service.transaction.Gaz2RequestedService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
@@ -18,7 +18,7 @@ public class Gaz2RequestedController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private Gaz2RequestedService gaz2RequestedService;
+    private final Gaz2RequestedService gaz2RequestedService;
 
     public Gaz2RequestedController(Gaz2RequestedService gaz2RequestedService) {
         this.gaz2RequestedService = gaz2RequestedService;

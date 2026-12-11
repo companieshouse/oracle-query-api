@@ -120,7 +120,7 @@ class EmergencyOfficersControllerTest {
     }
 
     @Test
-    @DisplayName(("Get eligible officer - success path"))
+    @DisplayName("Get eligible officer - success path")
     void testGetEligibleOfficerSuccess() {
 
         when(mockEmergencyOfficersService.getEligibleOfficer(INCORPORATION_NUMBER, OFFICER_ID)).thenReturn(new CorporateBodyAppointment());
@@ -130,7 +130,7 @@ class EmergencyOfficersControllerTest {
     }
 
     @Test
-    @DisplayName(("Get filing history - has not filed in past 30 days"))
+    @DisplayName("Get filing history - has not filed in past 30 days")
     void testGetFilingHistoryHasNotFiled() {
         CorporateBodyEFilingStatus corporateBodyEFilingStatus = new CorporateBodyEFilingStatus();
         corporateBodyEFilingStatus.setEfilingFoundInPeriod(false);
@@ -142,7 +142,7 @@ class EmergencyOfficersControllerTest {
     }
 
     @Test
-    @DisplayName(("Get filing history - has filed in past 30 days"))
+    @DisplayName("Get filing history - has filed in past 30 days")
     void testGetFilingHistoryHasFiled() {
         CorporateBodyEFilingStatus corporateBodyEFilingStatus = new CorporateBodyEFilingStatus();
         corporateBodyEFilingStatus.setEfilingFoundInPeriod(true);

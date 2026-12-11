@@ -2,12 +2,12 @@ package uk.gov.ch.service.update.impl;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.exception.CorporateBodyDetailsEmailAddressNotFoundException;
 import uk.gov.ch.model.corporatebody.sqldatamodels.CorporateBodyDetails;
 import uk.gov.ch.model.update.OverseasEntityDataJson;
 import uk.gov.ch.repository.corporatebody.CorporateBodyDetailsRepository;
 import uk.gov.ch.service.update.OverseasEntityDataService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 import uk.gov.companieshouse.logging.util.DataMap;
@@ -18,7 +18,8 @@ public class OverseasOverseasEntityDataServiceImpl implements OverseasEntityData
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
     private static final String NOT_FOUND_MESSAGE = "Contact email not found for overseas entity: ";
-    private CorporateBodyDetailsRepository corporateBodyDetailsRepository;
+
+    private final CorporateBodyDetailsRepository corporateBodyDetailsRepository;
 
     public OverseasOverseasEntityDataServiceImpl(CorporateBodyDetailsRepository corporateBodyDetailsRepository) {
         this.corporateBodyDetailsRepository = corporateBodyDetailsRepository;

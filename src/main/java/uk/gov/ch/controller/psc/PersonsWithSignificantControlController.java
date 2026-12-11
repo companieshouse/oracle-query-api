@@ -1,7 +1,6 @@
 package uk.gov.ch.controller.psc;
 
 import jakarta.validation.constraints.Pattern;
-import java.util.List;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -10,11 +9,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import uk.gov.ch.util.Constants;
 import uk.gov.ch.model.psc.PersonWithSignificantControl;
 import uk.gov.ch.service.psc.PersonsWithSignificantControlService;
+import uk.gov.ch.util.Constants;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
+
+import java.util.List;
 
 @RestController
 public class PersonsWithSignificantControlController {
@@ -22,7 +23,7 @@ public class PersonsWithSignificantControlController {
     private static final Logger LOGGER = LoggerFactory.getLogger(
             Constants.APPLICATION_NAME_SPACE);
 
-    private PersonsWithSignificantControlService personsWithSignificantControlService;
+    private final PersonsWithSignificantControlService personsWithSignificantControlService;
 
     public PersonsWithSignificantControlController(PersonsWithSignificantControlService personsWithSignificantControlService) {
         this.personsWithSignificantControlService = personsWithSignificantControlService;

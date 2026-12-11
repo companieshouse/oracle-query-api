@@ -10,10 +10,11 @@ import uk.gov.ch.model.officer.bankrupt.ScottishBankruptOfficerSearchResults;
 public interface BankruptOfficerService {
 
     /**
-     * Perform a search for a bankrupt officer using filtering, pagination and sorting
+     * Searches for Scottish bankrupt officers using the supplied filtering and pagination criteria.
      *
-     * @return
+     * @param search the search criteria containing filters and pagination settings
+     * @return the matching Scottish bankrupt officer search results, including result items and pagination metadata
      */
-    ScottishBankruptOfficerSearchResults getScottishBankruptOfficers(
-            ScottishBankruptOfficerSearch search);
+    ScottishBankruptOfficerSearchResults getScottishBankruptOfficers(ScottishBankruptOfficerSearch search);
+
 }

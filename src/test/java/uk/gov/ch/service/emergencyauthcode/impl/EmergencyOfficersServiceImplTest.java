@@ -1,10 +1,10 @@
 package uk.gov.ch.service.emergencyauthcode.impl;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -37,7 +37,6 @@ class EmergencyOfficersServiceImplTest {
     @Mock
     EmergencyOfficersTransformer mockTransformer;
 
-    @InjectMocks
     EmergencyOfficersServiceImpl service;
 
     private static final String INCORPORATION_NUMBER = "12345678";
@@ -46,6 +45,11 @@ class EmergencyOfficersServiceImplTest {
     private static final int ITEMS_PER_PAGE = 15;
 
     Pageable pageable = PageRequest.of(START_INDEX, ITEMS_PER_PAGE);
+
+    @BeforeEach
+    void setUp() {
+        service = new EmergencyOfficersServiceImpl(mockRepo, mockTransformer);
+    }
 
     @Test
     @DisplayName("Get eligible officers for emergency-auth-code from repository")
